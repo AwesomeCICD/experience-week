@@ -40,7 +40,6 @@ jobs:
             environment: production
 
 workflows:
-  version: 2
   sample_pipeline:
     jobs:
       - build
