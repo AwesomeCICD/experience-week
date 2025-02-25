@@ -14,7 +14,7 @@ This demo includes:
 
 1. **Clone the Repository:**
    ```bash
-   git clone https://github.com/your-username/experience-week.git
+   git clone https://github.com/AwesomeCICD/experience-week.git
 2. Set Up Your CircleCI Project:
 
 Log in to CircleCI.
