@@ -58,6 +58,9 @@ workflows:
       - test:
           requires:
             - build
+      - test-parallel:
+          requires:
+          - build
       - hold:
           type: approval
           requires:
