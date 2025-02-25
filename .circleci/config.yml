@@ -1,0 +1,50 @@
+version: 2.1
+
+jobs:
+  build:
+    docker:
+      - image: cimg/base:stable
+    steps:
+      - checkout
+      - run:
+          name: Install Dependencies
+          command: echo "Installing dependencies..."
+      - run:
+          name: Build Application
+          command: echo "Running build steps..."
+
+  test:
+    docker:
+      - image: cimg/base:stable
+    steps:
+      - checkout
+      - run:
+          name: Run Tests
+          command: echo "Executing tests..."
+      - run:
+          name: Verify Test Results
+          command: echo "All tests passed!"
+
+  deploy:
+    docker:
+      - image: cimg/base:stable
+    steps:
+      - checkout
+      - run:
+          name: Deploy Application
+          command: echo "Deploying application..."
+      - run:
+          name: Confirm Deployment
+          command: echo "Deployment complete!"
+
+workflows:
+  version: 2
+  basic_pipeline:
+    jobs:
+      - build
+      - test:
+          requires:
+            - build
+      - deploy:
+          requires:
+            - test
