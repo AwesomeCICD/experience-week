@@ -39,7 +39,7 @@ jobs:
 
 workflows:
   version: 2
-  basic_pipeline:
+  sample_pipeline:
     jobs:
       - build
       - test:
