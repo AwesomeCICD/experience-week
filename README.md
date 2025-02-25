@@ -15,23 +15,20 @@ This demo includes:
 1. **Clone the Repository:**
    ```bash
    git clone https://github.com/AwesomeCICD/experience-week.git
-2. Set Up Your CircleCI Project:
+2. **Set Up Your CircleCI Project:**
 
-Log in to CircleCI.
-Add this repository to your CircleCI projects.
-Follow the on-screen instructions to configure your project.
-Explore the Pipeline Configuration:
+   Log in to CircleCI.
+   Add this repository to your CircleCI projects.
+   Follow the on-screen instructions to configure your project.
+   Explore the Pipeline Configuration:
 
-Open the .circleci/config.yml file to review the pipeline stages and commands.
-Customize the configuration as needed for your project or learning needs.
-What to Expect
+   Open the .circleci/config.yml file to review the pipeline stages and commands.
+   Customize the configuration as needed for your project or learning needs.
+3. **What to Expect**
 A practical demonstration of CircleCI workflows.
 An example of continuous integration (CI) and continuous deployment (CD) in action.
 Opportunities to learn and experiment with pipeline modifications.
 Contributing
 Contributions are welcome! If you have ideas for improvements or additional examples, please open an issue or submit a pull request.
-
-License
-This project is licensed under the MIT License.
 
 Happy coding and enjoy exploring CircleCI!
