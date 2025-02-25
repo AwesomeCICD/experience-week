@@ -36,6 +36,8 @@ jobs:
       - run:
           name: Confirm Deployment
           command: echo "Deployment complete!"
+      deployment:
+        environment: production
 
 workflows:
   version: 2
