@@ -25,6 +25,19 @@ jobs:
           name: Verify Test Results
           command: echo "All tests passed!"
 
+  test-parallel:
+    parallelism: 2
+    docker:
+      - image: cimg/base:stable
+    steps:
+      - checkout
+      - run:
+          name: Run Tests
+          command: echo "Executing tests..."
+      - run:
+          name: Verify Test Results
+          command: echo "All tests passed!"
+
   deploy:
     docker:
       - image: cimg/base:stable
@@ -38,7 +51,6 @@ jobs:
           command: echo "Deployment complete!"
           deployment:
             environment: production
-
 workflows:
   sample_pipeline:
     jobs:
@@ -50,6 +62,7 @@ workflows:
           type: approval
           requires:
             - test
+            - test-parallel
       - deploy:
           requires:
             - hold
