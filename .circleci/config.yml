@@ -25,6 +25,15 @@ jobs:
           name: Verify Test Results
           command: echo "All tests passed!"
 
+  additional-test:
+    docker:
+      - image: cimg/base:stable
+    steps:
+      - checkout
+      - run:
+          name: Run Additional Tests
+          command: echo "Executing additional tests..."
+
   test-parallel:
     parallelism: 2
     docker:
@@ -68,9 +77,12 @@ workflows:
       - test:
           requires:
             - build
+      - additional-test:
+          requires:
+            - test
       - test-parallel:
           requires:
-          - build
+          - additional-test
       - hold:
           type: approval
           requires:
