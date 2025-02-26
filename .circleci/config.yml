@@ -51,6 +51,16 @@ jobs:
           command: echo "Deployment complete!"
           deployment:
             environment: production
+
+  end2end-test:
+    docker:
+      - image: cimg/base:stable
+    steps:
+      - checkout
+      - run:
+          name: Run End-to-End Tests
+          command: echo "Running end-to-end tests..."
+
 workflows:
   sample_pipeline:
     jobs:
@@ -69,3 +79,6 @@ workflows:
       - deploy:
           requires:
             - hold
+      - end2end-test:
+          requires:
+            - deploy
